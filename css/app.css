@@ -137,3 +137,27 @@ details summary{cursor:pointer;font-weight:600;padding:4px 0}
 .drop h3{color:var(--ok)}
 .drop p{margin:6px 0 0;font-size:1rem}
 .drop .secBtn{width:100%;margin-top:10px}
+
+/* ---------------- Relleu 3D dels botons (30/11/2026, com a Xoriguer Trucades: «es veuen massa plans») ----------------
+ * Llum a dalt (capa clara per sobre del color de cada botó), cantell gruixut a sota fet amb el mateix color enfosquit
+ * i ombra suau: així va bé amb el tema clar i amb el fosc. En prémer, el botó «baixa». Pestanyes i enllaços, plans. */
+.bigBtn {
+  background-image: linear-gradient(180deg, rgba(255,255,255,.24), rgba(255,255,255,0) 52%, rgba(0,0,0,.12));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -2px 0 rgba(0,0,0,.14), 0 5px 0 color-mix(in srgb, var(--brand) 62%, #000), 0 9px 16px rgba(6,10,18,.28);
+  margin-bottom: 5px; transition: transform .07s, box-shadow .07s;
+}
+.bigBtn:active:not(:disabled) { transform: translateY(4px); opacity: 1; box-shadow: inset 0 2px 4px rgba(0,0,0,.22), 0 1px 0 color-mix(in srgb, var(--brand) 62%, #000), 0 2px 5px rgba(6,10,18,.25); }
+.secBtn {
+  background-image: linear-gradient(180deg, rgba(255,255,255,.24), rgba(255,255,255,0) 52%, rgba(0,0,0,.12));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -2px 0 rgba(0,0,0,.14), 0 5px 0 color-mix(in srgb, var(--soft) 70%, #000), 0 9px 16px rgba(6,10,18,.28);
+  margin-bottom: 5px; transition: transform .07s, box-shadow .07s;
+}
+.secBtn:active:not(:disabled) { transform: translateY(4px); opacity: 1; box-shadow: inset 0 2px 4px rgba(0,0,0,.22), 0 1px 0 color-mix(in srgb, var(--soft) 70%, #000), 0 2px 5px rgba(6,10,18,.25); }
+.carBtn, .fuels button, .stepper button {
+  background-image: linear-gradient(180deg, rgba(255,255,255,.24), rgba(255,255,255,0) 52%, rgba(0,0,0,.12));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -2px 0 rgba(0,0,0,.14), 0 5px 0 color-mix(in srgb, var(--line) 70%, #000), 0 9px 16px rgba(6,10,18,.28);
+  margin-bottom: 5px; transition: transform .07s, box-shadow .07s;
+}
+.carBtn:active:not(:disabled), .fuels button:active:not(:disabled), .stepper button:active:not(:disabled) { transform: translateY(4px); opacity: 1; box-shadow: inset 0 2px 4px rgba(0,0,0,.22), 0 1px 0 color-mix(in srgb, var(--line) 70%, #000), 0 2px 5px rgba(6,10,18,.25); }
+.fuels button.on { transform: translateY(4px); box-shadow: inset 0 3px 6px rgba(0,0,0,.3), 0 1px 0 rgba(0,0,0,.25); }   /* el triat queda «premut» */
+.seg button.on, .mode button.on { box-shadow: inset 0 2px 5px rgba(0,0,0,.22); }   /* opció triada: «premuda» sense baixar */
