@@ -6,6 +6,7 @@
 // ============================================================
 const API = "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/FiltroProvincia/";
 const CACHE_DADES = "gasolina-dades";
+const VERSIO = "1.2.0";
 const VIDA_DADES = 30 * 60 * 1000;
 const FACTOR_CARRETERA = 1.3;
 const MAX_LLISTA = 40;
@@ -621,3 +622,59 @@ aplicaTextos();
 })();
 
 if ("serviceWorker" in navigator && (location.protocol === "https:" || ["localhost", "127.0.0.1"].includes(location.hostname))) navigator.serviceWorker.register("sw.js");
+
+// ---------------- Versió nova i «Quant a» ----------------
+// Versió nova: canviar VERSIO aquí, "versio" a versio-web.json i VERSION a sw.js (els tres iguals).
+// L'app mira versio-web.json en obrir-se i en tornar-hi al cap d'1 h. L'APK d'Android, a més, ja mira sola
+// si hi ha una APK nova cada vegada que s'obre (XoriguerObliga); el botó «Quant a» també li ho demana.
+const MIRA_VERSIO_CADA = 60 * 60 * 1000;
+let VERSIO_MIRAT = 0, VERSIO_NOVA = "";
+const mesNova = (a, b) => {
+  const pa = String(a).split(".").map(Number), pb = String(b).split(".").map(Number);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) > (pb[i] || 0);
+  return false;
+};
+async function miraVersio() {
+  VERSIO_MIRAT = Date.now();
+  const r = await fetch("versio-web.json?t=" + Date.now(), { cache: "no-store" });
+  if (!r.ok) throw new Error(r.status);
+  const v = String((await r.json()).versio || "");
+  VERSIO_NOVA = mesNova(v, VERSIO) ? v : "";
+  // si ja hem recarregat per aquesta versió i encara no ha arribat (la web tarda uns minuts a canviar), no insistim
+  const jaProvat = VERSIO_NOVA && sessionStorage.getItem("gasolina.recarregat") === VERSIO_NOVA;
+  $("updBar").classList.toggle("hidden", !VERSIO_NOVA || jaProvat);
+  if (VERSIO_NOVA) $("updTxt").textContent = t("upd_new", { v: VERSIO_NOVA });
+  return VERSIO_NOVA;
+}
+async function actualitzaAra() {
+  $("updNow").disabled = true;
+  sessionStorage.setItem("gasolina.recarregat", VERSIO_NOVA);
+  try { const reg = await navigator.serviceWorker?.getRegistration(); if (reg) await reg.update(); } catch (e) {}
+  location.reload();
+}
+$("updNow").onclick = actualitzaAra;
+miraVersio().catch(() => {});
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && Date.now() - VERSIO_MIRAT > MIRA_VERSIO_CADA) miraVersio().catch(() => {});
+});
+
+$("btnAbout").onclick = () => {
+  $("aboutVer").textContent = t("about_ver", { v: VERSIO });
+  $("updMsg").classList.add("hidden");
+  $("aboutSheet").classList.remove("hidden");
+};
+const tancaAbout = () => $("aboutSheet").classList.add("hidden");
+$("aboutDone").onclick = tancaAbout;
+$("aboutSheet").onclick = e => { if (e.target.id === "aboutSheet") tancaAbout(); };
+$("btnCheck").onclick = async () => {
+  const m = $("updMsg"), b = $("btnCheck");
+  m.classList.remove("hidden"); m.textContent = t("upd_checking"); b.disabled = true;
+  // a l'APK d'Android, que també miri si hi ha una APK nova (diàleg natiu d'AvisApk)
+  try { const A = window.XoriguerAndroid; if (A && A.teBotoActualitza && A.teBotoActualitza()) A.buscaActualitzacio(); } catch (e) {}
+  try {
+    const nova = await miraVersio();
+    m.textContent = nova ? t("upd_new", { v: nova }) : t("upd_ok", { v: VERSIO });
+    if (nova) { tancaAbout(); $("updBar").classList.remove("hidden"); $("updBar").scrollIntoView({ behavior: "smooth" }); }
+  } catch (e) { m.textContent = t("upd_err"); }
+  b.disabled = false;
+};

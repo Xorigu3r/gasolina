@@ -25,6 +25,9 @@ Adreça prevista: **https://xorigu3r.github.io/gasolina/** (GitHub Pages, branca
 (població triada a mà). Llegeix (no escriu) `xoriguer_idioma` de la pàgina de descàrregues.
 
 ## Manteniment
+- **Versió nova**: canviar `VERSIO` a `js/app.js`, `"versio"` a `versio-web.json` i `VERSION` a `sw.js` (`gasolina-1.2.0`), els tres iguals.
+  L'app mira `versio-web.json` en obrir-se (i en tornar-hi al cap d'1 h) i, si n'hi ha una de nova, surt «Hi ha una versió nova · Actualitza ara».
+  «Quant a» ensenya la versió i té «Mira si hi ha actualitzacions» (a l'APK també obre la comprovació nativa d'APK nova, AvisApk).
 - `sw.js`: **puja `VERSION` a cada canvi**. Només esborra memòries cau que comencen per `gasolina-` (les altres apps
   Xoriguer comparteixen l'origen `xorigu3r.github.io`).
 - `py -I eines\genera_provincies.py` – torna a fer `js/provincies.js` (baixa 12 MB; rarament cal).
