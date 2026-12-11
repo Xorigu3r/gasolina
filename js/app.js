@@ -109,6 +109,15 @@ async function carregaProvincies(codis) {
 }
 
 // ---------------- Missatges ----------------
+// Si l'API falla, mirem si és el mòbil (sense internet) o el servidor del Ministeri.
+// HEAD no passa pel service worker, o sigui que la resposta ve de la xarxa de debò.
+async function motiuError() {
+  if (navigator.onLine === false) return "net_fail";
+  try {
+    const r = await fetch("manifest.json?prova=" + Date.now(), { method: "HEAD", cache: "no-store" });
+    return r.ok ? "api_down" : "net_fail";
+  } catch (e) { return "net_fail"; }
+}
 function estat(txt) { $("status").classList.toggle("hidden", !txt); $("statusTxt").textContent = txt || ""; }
 function avis(txt) { $("msg").classList.toggle("hidden", !txt); $("msg").textContent = txt || ""; }
 
@@ -141,7 +150,7 @@ async function mostraLloc() {
   try {
     if (codis.some(c => !PROVS_BAIXADES.includes(c)) || dadesCaducades()) await carregaProvincies(codis);
   } catch (e) {
-    estat(""); avis(t("net_fail")); return;
+    estat(""); avis(t(await motiuError())); return;
   }
   estat("");
   avis(VELL ? t("net_old", { h: horaApi() }) : "");
@@ -575,7 +584,7 @@ $("selProv").onchange = async e => {
   m.disabled = true; $("placeGo").disabled = true;
   m.innerHTML = `<option>${c ? "…" : ""}</option>`;
   if (!c) return;
-  try { PICK_EST = (await dadesProvincia(c)).e; } catch (err) { m.innerHTML = `<option>${esc(t("net_fail"))}</option>`; return; }
+  try { PICK_EST = (await dadesProvincia(c)).e; } catch (err) { m.innerHTML = `<option>${esc(t(await motiuError()))}</option>`; return; }
   const muns = [...new Set(PICK_EST.map(x => x.m))].sort((a, b) => a.localeCompare(b, locale()));
   m.innerHTML = `<option value="">${t("place_choose")}</option>` + muns.map(x => `<option>${esc(x)}</option>`).join("");
   m.disabled = false;
