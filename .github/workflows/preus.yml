@@ -1,0 +1,42 @@
+# Còpia de seguretat dels preus del Ministeri, per quan el seu servei no respon (p. ex. l'11/12/2026 tornava 503).
+# Cada hora baixa els preus de tota Espanya i els desa, un fitxer per província, a la branca «preus»
+# (sense historial: cada vegada se substitueix, perquè el repo no creixi). L'app els llegeix de
+# https://raw.githubusercontent.com/Xorigu3r/gasolina/preus/<codi>.json només si el Ministeri falla.
+# Si el Ministeri no respon, no toca res: la branca es queda amb la darrera còpia bona.
+name: Còpia dels preus
+
+on:
+  schedule:
+    - cron: "23 * * * *"     # cada hora (GitHub a vegades ho endarrereix uns minuts)
+  workflow_dispatch:          # també es pot llançar a mà: Actions → Còpia dels preus → Run workflow
+
+permissions:
+  contents: write
+
+concurrency:
+  group: preus
+  cancel-in-progress: false
+
+jobs:
+  copia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Baixa els preus
+        run: python -I eines/genera_preus.py "$RUNNER_TEMP/preus"
+      - name: Desa'ls a la branca preus
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/preus" 2>/dev/null || { echo "Sense còpia nova"; exit 0; }
+          [ -f index.json ] || { echo "Sense còpia nova"; exit 0; }
+          git init -q -b preus
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Preus del Ministeri ($(python3 -c 'import json;print(json.load(open("index.json"))["Fecha"])'))"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" preus

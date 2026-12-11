@@ -30,6 +30,15 @@ Adreça prevista: **https://xorigu3r.github.io/gasolina/** (GitHub Pages, branca
 - `py -I eines\genera_provincies.py` – torna a fer `js/provincies.js` (baixa 12 MB; rarament cal).
 - `py -I eines\genera_icones.py` – torna a fer les icones.
 
+## Còpia de seguretat dels preus (si el Ministeri no respon)
+- L'11/12/2026 l'API del Ministeri tornava 503 tot el dia. Perquè l'app no es quedi sense preus:
+  `.github/workflows/preus.yml` executa `eines/genera_preus.py` cada hora i desa els preus de tota Espanya,
+  un fitxer per província, a la branca **`preus`** (sense historial: es reescriu cada vegada).
+- L'app (i l'avís de preu en segon pla) sempre prova primer el Ministeri; només si falla llegeix
+  `https://raw.githubusercontent.com/Xorigu3r/gasolina/preus/<codi>.json` i ho diu: «preus de la còpia de les 21:30».
+- Si el Ministeri no respon quan toca fer la còpia, no es toca res: queda la darrera còpia bona.
+- Si tampoc hi ha còpia, l'app distingeix «el Ministeri no respon» de «no tens internet».
+
 ## Punts de càrrega per a cotxes elèctrics (pestanya «Elèctric»)
 - **Font**: fitxer oficial de la DGT / MITECO (Punt d'Accés Nacional, llicència CC BY, s'actualitza cada 24 h):
   `https://nap.dgt.es/datex2/v3/miterd/EnergyInfrastructureTablePublication/electrolineras.xml`.

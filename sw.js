@@ -2,7 +2,7 @@
 // Quan canviïs l'app, puja el número de versió perquè els mòbils agafin la nova.
 // IMPORTANT: totes les apps Xoriguer comparteixen l'origen xorigu3r.github.io.
 // Aquest fitxer NOMÉS toca les memòries cau que comencen per "gasolina-".
-const VERSION = "gasolina-v7-error-api";
+const VERSION = "gasolina-v8-copia-preus";
 const DADES = "gasolina-dades";   // preus i avís guardats per l'app (js/app.js); no s'esborra en actualitzar
 const APP = [
   "./", "index.html", "manifest.json", "css/app.css", "marca/marca.css", "marca/Montserrat-ExtraBold.ttf",
@@ -21,10 +21,8 @@ async function miraPreusEnSegonPla() {
   if (!a || !a.on) return;
   const estacions = [];
   for (const codi of a.provs || []) {
-    const r = await fetch(AVIS_API + codi, { cache: "no-store" });
-    if (!r.ok) return;
-    const j = await r.json();
-    if (j.ResultadoConsulta !== "OK") return;
+    let j;
+    try { ({ j } = await baixaPreus(codi)); } catch (e) { return; }
     for (const e of j.ListaEESSPrecio) estacions.push(aprimaAvis(e));
   }
   const { a: nou, baixada } = revisaAvis(a, estacions);

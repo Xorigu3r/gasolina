@@ -27,6 +27,7 @@ let ESTACIONS = [];       // de les províncies baixades
 let PROVS_BAIXADES = [];  // codis
 let DATA_API = "";        // "08/11/2026 21:21:18"
 let VELL = false;         // dades velles (sense internet)
+let COPIA = false;        // preus de la còpia de GitHub (el Ministeri no respon)
 let HORA_CARREGA = 0;     // quan es van baixar les dades que tenim
 
 // ---------------- Utilitats ----------------
@@ -84,12 +85,13 @@ async function dadesProvincia(codi) {
     if (desat && Date.now() - desat.t < VIDA_DADES) return desat;
   }
   try {
-    const r = await fetch(url, { cache: "no-store" });
-    if (!r.ok) throw new Error(r.status);
-    const j = await r.json();
-    if (j.ResultadoConsulta !== "OK") throw new Error(j.ResultadoConsulta);
-    const nou = { t: Date.now(), fecha: j.Fecha, e: j.ListaEESSPrecio.map(e => aprima(e, codi)).filter(e => isFinite(e.lat) && isFinite(e.lon)) };
+    const { j, copia } = await baixaPreus(codi);
+    // la còpia pot ser més vella que el que ja teníem guardat
+    if (copia && desat && msFecha(desat.fecha) >= msFecha(j.Fecha)) { desat.vell = true; return desat; }
+    // la còpia es guarda com a caducada (t: 0), perquè la propera vegada es torni a provar el Ministeri
+    const nou = { t: copia ? 0 : Date.now(), fecha: j.Fecha, e: j.ListaEESSPrecio.map(e => aprima(e, codi)).filter(e => isFinite(e.lat) && isFinite(e.lon)) };
     if (cache) await cache.put(url, new Response(JSON.stringify(nou), { headers: { "Content-Type": "application/json" } }));
+    if (copia) { nou.t = Date.now(); nou.copia = true; }
     return nou;
   } catch (err) {
     if (desat) { desat.vell = true; return desat; }
@@ -105,6 +107,7 @@ async function carregaProvincies(codis) {
   PROVS_BAIXADES = codis.slice();
   DATA_API = res.map(r => r.fecha).sort().slice(-1)[0] || "";
   VELL = res.some(r => r.vell);
+  COPIA = res.some(r => r.copia);
   HORA_CARREGA = Math.min(...res.map(r => r.t));
 }
 
@@ -153,7 +156,7 @@ async function mostraLloc() {
     estat(""); avis(t(await motiuError())); return;
   }
   estat("");
-  avis(VELL ? t("net_old", { h: horaApi() }) : "");
+  avis(COPIA ? t("copy_old", { h: horaApi() }) : VELL ? t("net_old", { h: horaApi() }) : "");
   pinta();
 }
 const dadesCaducades = () => Date.now() - HORA_CARREGA > VIDA_DADES;

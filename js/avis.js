@@ -9,6 +9,8 @@
 //    pendent }                       ← baixada trobada en segon pla que l'app encara no ha ensenyat
 // ============================================================
 const AVIS_API = "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/FiltroProvincia/";
+// Còpia de seguretat (cada hora, .github/workflows/preus.yml): només si el Ministeri no respon
+const AVIS_COPIA = "https://raw.githubusercontent.com/Xorigu3r/gasolina/preus/";
 const AVIS_CACHE = "gasolina-dades";
 const AVIS_SYNC = "gasolina-preu";
 const AVIS_FUELS = {
@@ -85,4 +87,29 @@ function textBaixada(b, fuel) {
     c: new Intl.NumberFormat(loc, { maximumFractionDigits: 1 }).format(b.cents),
     d: new Date(b.abansData).toLocaleDateString(loc, { day: "numeric", month: "numeric" }),
   });
+}
+
+// Preus d'una província: primer el Ministeri; si falla, la còpia de GitHub. Torna { j, copia }.
+async function jsonPreus(url, ms) {
+  const ctl = typeof AbortController === "function" ? new AbortController() : null;
+  const temps = ctl ? setTimeout(() => ctl.abort(), ms) : 0;
+  try {
+    const r = await fetch(url, { cache: "no-store", signal: ctl ? ctl.signal : undefined });
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json();
+    if (j.ResultadoConsulta !== "OK" || !Array.isArray(j.ListaEESSPrecio)) throw new Error(j.ResultadoConsulta);
+    return j;
+  } finally { clearTimeout(temps); }
+}
+async function baixaPreus(codi) {
+  try { return { j: await jsonPreus(AVIS_API + codi, 25000), copia: false }; }
+  catch (err) {
+    try { return { j: await jsonPreus(AVIS_COPIA + codi + ".json", 15000), copia: true }; }
+    catch (e2) { throw err; }
+  }
+}
+// "08/11/2026 21:21:18" -> mil·lisegons (0 si no es pot llegir)
+function msFecha(f) {
+  const m = /^(\d\d)\/(\d\d)\/(\d{4}) (\d\d):(\d\d)/.exec(f || "");
+  return m ? new Date(+m[3], m[2] - 1, +m[1], +m[4], +m[5]).getTime() : 0;
 }
