@@ -13,7 +13,7 @@ import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
-API = "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/"
+API = "https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/"
 ARREL = Path(__file__).resolve().parent.parent
 PAS = 0.2
 

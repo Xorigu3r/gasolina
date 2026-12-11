@@ -16,7 +16,9 @@ import sys
 import time
 import urllib.request
 
-API = "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/"
+# primer l'adreça nova del Ministeri (des de desembre de 2026); la vella, per si de cas
+APIS = ["https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/",
+        "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/"]
 MINIM = 8000   # Espanya en té unes 11.500: si en surten menys, alguna cosa va malament
 
 CAMPS = ["IDEESS", "Rótulo", "Dirección", "Municipio", "Localidad", "C.P.", "Latitud", "Longitud (WGS84)",
@@ -28,9 +30,9 @@ CAMPS = ["IDEESS", "Rótulo", "Dirección", "Municipio", "Localidad", "C.P.", "L
 
 def baixa():
     darrer = None
-    for intent in range(3):
+    for intent, api in enumerate(APIS * 2):
         try:
-            req = urllib.request.Request(API, headers={"User-Agent": "XoriguerGasolina/1.0 (copia de preus)",
+            req = urllib.request.Request(api, headers={"User-Agent": "XoriguerGasolina/1.0 (copia de preus)",
                                                        "Accept": "application/json"})
             with urllib.request.urlopen(req, timeout=120) as r:
                 return json.loads(r.read().decode("utf-8-sig"))

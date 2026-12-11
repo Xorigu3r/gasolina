@@ -8,7 +8,9 @@
 //    ultim, ultimData                ← el més barat la darrera vegada que es va mirar
 //    pendent }                       ← baixada trobada en segon pla que l'app encara no ha ensenyat
 // ============================================================
-const AVIS_API = "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/FiltroProvincia/";
+// Adreça del Ministeri des de desembre de 2026 (la vella, sedeaplicaciones.minetur.gob.es, tornava 503 l'11/12/2026)
+const AVIS_API = "https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/FiltroProvincia/";
+const AVIS_API_VELLA = "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/FiltroProvincia/";
 // Còpia de seguretat (cada hora, .github/workflows/preus.yml): només si el Ministeri no respon
 const AVIS_COPIA = "https://raw.githubusercontent.com/Xorigu3r/gasolina/preus/";
 const AVIS_CACHE = "gasolina-dades";
@@ -102,11 +104,13 @@ async function jsonPreus(url, ms) {
   } finally { clearTimeout(temps); }
 }
 async function baixaPreus(codi) {
-  try { return { j: await jsonPreus(AVIS_API + codi, 25000), copia: false }; }
-  catch (err) {
-    try { return { j: await jsonPreus(AVIS_COPIA + codi + ".json", 15000), copia: true }; }
-    catch (e2) { throw err; }
+  let err;
+  for (const base of [AVIS_API, AVIS_API_VELLA]) {
+    try { return { j: await jsonPreus(base + codi, base === AVIS_API ? 20000 : 10000), copia: false }; }
+    catch (e) { if (!err) err = e; }
   }
+  try { return { j: await jsonPreus(AVIS_COPIA + codi + ".json", 15000), copia: true }; }
+  catch (e2) { throw err; }
 }
 // "08/11/2026 21:21:18" -> mil·lisegons (0 si no es pot llegir)
 function msFecha(f) {

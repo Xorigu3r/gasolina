@@ -34,6 +34,9 @@ Adreça prevista: **https://xorigu3r.github.io/gasolina/** (GitHub Pages, branca
 - `py -I eines\genera_icones.py` – torna a fer les icones.
 
 ## Còpia de seguretat dels preus (si el Ministeri no respon)
+- **Adreça del Ministeri**: des de desembre de 2026 és `https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/...`
+  (la llista oficial és al Geoportal, «Descargar ficheros» → «Información actualizada de precios» → «Servicios REST»).
+  La vella, `sedeaplicaciones.minetur.gob.es`, tornava 503 l'11/12/2026; l'app la prova només si la nova falla.
 - L'11/12/2026 l'API del Ministeri tornava 503 tot el dia. Perquè l'app no es quedi sense preus:
   `.github/workflows/preus.yml` executa `eines/genera_preus.py` cada hora i desa els preus de tota Espanya,
   un fitxer per província, a la branca **`preus`** (sense historial: es reescriu cada vegada).

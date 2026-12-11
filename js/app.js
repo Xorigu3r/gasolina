@@ -4,9 +4,9 @@
 //  (o províncies) on és l'usuari i es guarda 30 minuts a la memòria cau «gasolina-dades».
 //  Claus de localStorage pròpies: gasolina.config, gasolina.lloc
 // ============================================================
-const API = "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/FiltroProvincia/";
+const API = "https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/FiltroProvincia/";   // també és la clau de la memòria cau
 const CACHE_DADES = "gasolina-dades";
-const VERSIO = "1.2.0";
+const VERSIO = "1.2.1";
 const VIDA_DADES = 30 * 60 * 1000;
 const FACTOR_CARRETERA = 1.3;
 const MAX_LLISTA = 40;
