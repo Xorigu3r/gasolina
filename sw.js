@@ -2,7 +2,7 @@
 // Quan canviïs l'app, puja el número de versió perquè els mòbils agafin la nova.
 // IMPORTANT: totes les apps Xoriguer comparteixen l'origen xorigu3r.github.io.
 // Aquest fitxer NOMÉS toca les memòries cau que comencen per "gasolina-".
-const VERSION = "gasolina-1.2.1";
+const VERSION = "gasolina-1.2.1-csp";
 const DADES = "gasolina-dades";   // preus i avís guardats per l'app (js/app.js); no s'esborra en actualitzar
 const APP = [
   "./", "index.html", "manifest.json", "css/app.css", "marca/marca.css", "marca/Montserrat-ExtraBold.ttf",
@@ -61,6 +61,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;           // l'API del Ministeri la gestiona l'app
   if (!url.pathname.startsWith(new URL("./", self.registration.scope).pathname)) return;
+  if (url.pathname.includes("/versions/")) return;           // versions de les APK: d'una altra part del domini
   if (url.pathname.endsWith("/versio-web.json")) return;   // sempre de la xarxa (per saber si hi ha versió nova)
 
   // Pàgina i codi propi: primer internet (per rebre actualitzacions), si no, la còpia guardada

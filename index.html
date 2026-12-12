@@ -2,6 +2,9 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
+<!-- CSP: només codi i fonts de l'app; connexions només a l'API de preus del Ministeri (adreça nova i vella), a la còpia de preus
+     de GitHub i a les dades de recàrrega de GitHub Pages (blob:/data: per a les baixades a l'APK) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data: https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/ https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/ https://raw.githubusercontent.com/Xorigu3r/gasolina/preus/ https://xorigu3r.github.io/gasolina/; media-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ea580c">
 <meta name="apple-mobile-web-app-capable" content="yes">
