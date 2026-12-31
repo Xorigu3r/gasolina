@@ -3,19 +3,15 @@
 @font-face{font-family:"Plus Jakarta Sans";font-weight:700;font-display:swap;src:url(../vendor/fonts/pjs-700.woff2) format("woff2")}
 @font-face{font-family:"Plus Jakarta Sans";font-weight:800;font-display:swap;src:url(../vendor/fonts/pjs-800.woff2) format("woff2")}
 :root{
-  --bg:#f6f4f1;--card:#fff;--txt:#1c1712;--muted:#6e665e;--line:#e6e0d9;--soft:#f0ebe5;
-  --brand:#ea580c;--brand2:#c2410c;--ok:#15803d;--okbg:#e7f6ec;--bad:#b91c1c;--badbg:#fdecec;--mid:#8a6d10;--midbg:#fbf3dc;
+  color-scheme:dark;
+  --bg:#1E2A3B;--card:#27354A;--txt:#F6EFE2;--muted:#B9B2A5;--line:#41506A;--soft:#31405A;
+  --brand:#F2650F;--brand2:#FFA82E;--ok:#5fd68a;--okbg:#24433a;--bad:#ff8a80;--badbg:#4a2f3a;--mid:#ffd166;--midbg:#43402f;
   --safe-t:env(safe-area-inset-top);--safe-b:env(safe-area-inset-bottom);
   font-size:17px;
 }
 :root[data-z="2"]{font-size:20px}
 :root[data-z="3"]{font-size:23px}
-/* Mode fosc: paleta «Blau pissarra» de la casa (mai fons negre) */
-@media (prefers-color-scheme:dark){
-  :root{--bg:#1E2A3B;--card:#27354A;--txt:#F6EFE2;--muted:#B9B2A5;--line:#41506A;--soft:#31405A;
-    --brand:#F2650F;--brand2:#FFA82E;--ok:#5fd68a;--okbg:#24433a;--bad:#ff8a80;--badbg:#4a2f3a;--mid:#ffd166;--midbg:#43402f}
-  html,body{background:linear-gradient(180deg,#24344A,#1A2533) fixed;background-color:#1E2A3B}
-}
+/* «Blau pissarra» de sèrie; l'altre estil, «Grafit», és a tema-grafit.css (31/12/2026: ja no segueix el clar/fosc del mòbil) */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI","Segoe UI Variable",Roboto,system-ui,-apple-system,sans-serif;line-height:1.35}
 button,select,input{font:inherit;color:inherit}
@@ -116,8 +112,7 @@ details summary{cursor:pointer;font-weight:600;padding:4px 0}
 .stepper input{flex:1;min-width:0;text-align:center;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:1.3rem;font-weight:800}
 .note{font-size:.82rem;color:var(--muted);margin:-4px 2px 16px;line-height:1.45}
 
-/* Fons del mode fosc amb el degradat suau del blau pissarra (va al final perquè guanyi a html,body{background}) */
-@media (prefers-color-scheme:dark){ html,body{background:linear-gradient(180deg,#24344A,#1A2533) fixed #1E2A3B} }
+html,body{background:linear-gradient(180deg,#24344A,#1A2533) fixed #1E2A3B}
 
 /* ---------- Avís de baixada de preu ---------- */
 .alert{padding:16px;border-radius:18px;background:var(--card);border:2px solid var(--brand2);margin-bottom:16px}
@@ -172,3 +167,5 @@ details summary{cursor:pointer;font-weight:600;padding:4px 0}
 .aboutVer{color:var(--muted);font-weight:700}
 .secBtn.wide{width:100%;margin:6px 0 10px;font-size:1.05rem}
 .updMsg{font-weight:700;font-size:1.05rem}
+.updNou{font-weight:500!important;font-size:.95rem!important;color:var(--muted)}
+@media (max-width:420px){.ttl h1{font-size:1.08rem}.ttl p{font-size:.75rem}.top{gap:8px}.carBtn{padding:7px 8px}}

@@ -1,1 +1,9 @@
-{"versio": "1.2.1"}
+{
+ "versio": "1.3.0",
+ "millores": {
+  "ca": "Nou menú d'Opcions, amb l'idioma i l'estil de l'app: el «Blau pissarra» o el nou «Grafit», un gris fosc i elegant.",
+  "es": "Nuevo menú de Opciones, con el idioma y el estilo de la app: el «Azul pizarra» o el nuevo «Grafito», un gris oscuro y elegante.",
+  "fr": "Nouveau menu Options, avec la langue et le style de l'app : « Bleu ardoise » ou le nouveau « Graphite », un gris foncé et élégant.",
+  "en": "New Options menu, with the language and the look of the app: “Slate blue” or the new “Graphite”, an elegant dark grey."
+ }
+}

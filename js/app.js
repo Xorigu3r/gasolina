@@ -6,7 +6,7 @@
 // ============================================================
 const API = "https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/FiltroProvincia/";   // també és la clau de la memòria cau
 const CACHE_DADES = "gasolina-dades";
-const VERSIO = "1.2.1";
+const VERSIO = "1.3.0";
 const VIDA_DADES = 30 * 60 * 1000;
 const FACTOR_CARRETERA = 1.3;
 const MAX_LLISTA = 40;
@@ -638,12 +638,14 @@ async function miraVersio() {
   VERSIO_MIRAT = Date.now();
   const r = await fetch("versio-web.json?t=" + Date.now(), { cache: "no-store" });
   if (!r.ok) throw new Error(r.status);
-  const v = String((await r.json()).versio || "");
+  const j = await r.json(), v = String(j.versio || "");
   VERSIO_NOVA = mesNova(v, VERSIO) ? v : "";
   // si ja hem recarregat per aquesta versió i encara no ha arribat (la web tarda uns minuts a canviar), no insistim
   const jaProvat = VERSIO_NOVA && sessionStorage.getItem("gasolina.recarregat") === VERSIO_NOVA;
   $("updBar").classList.toggle("hidden", !VERSIO_NOVA || jaProvat);
   if (VERSIO_NOVA) $("updTxt").textContent = t("upd_new", { v: VERSIO_NOVA });
+  const nou = VERSIO_NOVA && j.millores && (j.millores[XLANG] || j.millores.ca);   // què hi ha de nou
+  $("updNou").textContent = nou || ""; $("updNou").classList.toggle("hidden", !nou);
   return VERSIO_NOVA;
 }
 async function actualitzaAra() {

@@ -85,6 +85,7 @@ const TX = {
   ts_2:         ["Gran", "Grande", "Grande", "Large"],
   ts_3:         ["Molt gran", "Muy grande", "Très grande", "Extra large"],
   lang_title:   ["Idioma", "Idioma", "Langue", "Language"],
+  opt_title:    ["Opcions", "Opciones", "Options", "Options"],
   about_title:  ["Quant a", "Acerca de", "À propos", "About"],
   about_ver:    ["Versió {v}", "Versión {v}", "Version {v}", "Version {v}"],
   about_txt:    ["Troba les gasolineres més barates a prop teu i et diu si val la pena desviar-se. També hi ha els punts de càrrega per a cotxes elèctrics.", "Encuentra las gasolineras más baratas cerca de ti y te dice si vale la pena desviarse. También están los puntos de carga para coches eléctricos.", "Trouve les stations les moins chères près de vous et vous dit si le détour vaut le coup. Avec aussi les bornes de recharge pour voitures électriques.", "Finds the cheapest fuel stations near you and tells you whether a detour is worth it. It also lists charging points for electric cars."],
